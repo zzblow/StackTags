@@ -2,7 +2,7 @@
 
 Multi-line nametags for your Minecraft server. Instead of the boring name floating above a player's head, you get a **stack**: name on top, live stats underneath — health, ping, rank, balance, kills, whatever you want — all updating by themselves.
 
-![tag preview](https://placehold.co/600x200?text=Your+tag+preview+here)
+<img width="821" height="941" alt="image" src="https://github.com/user-attachments/assets/fccc3a64-0ff9-4f1c-b529-6bdabdcc92a9" />
 
 ## What players see
 
