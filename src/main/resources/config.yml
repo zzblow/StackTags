@@ -1,0 +1,136 @@
+# ─────────────────────────────────────────────────────────────
+#  StackTags - multi-line stacked nametags
+#  All text is MiniMessage: https://docs.advntr.dev/minimessage/format
+# ─────────────────────────────────────────────────────────────
+
+settings:
+  # How a player's own tag is hidden from them.
+  #   AUTO         - PacketEvents if installed, otherwise Bukkit
+  #   BUKKIT       - Player#hideEntity (no extra plugin needed)
+  #   PACKETEVENTS - drop the spawn packet for the owner (needs PacketEvents)
+  # Changing this needs a restart, not /stacktags reload.
+  visibility-mode: AUTO
+
+  # Let players see their own tag (it rides above their head in F5).
+  self-view: true
+
+  # Hide the vanilla nametag with a scoreboard team (nametag visibility NEVER).
+  # Players are added to this team on the MAIN scoreboard. If another plugin
+  # gives players their own scoreboard or team, turn its nametags off instead.
+  hide-vanilla-nametag: false  # TAB owns the teams and hides the vanilla nametag
+  team-name: zz_stacktags
+
+  # Height of the bottom line above the player's head, in blocks.
+  base-offset: 0.3
+
+  # Default view range in blocks. Viewers further away than this do not render
+  # the tag. Each line can override it with view-range.
+  view-range: 100
+
+  # Sneaking:
+  #   DIM  - not see-through, faded text (like vanilla)
+  #   HIDE - remove the tag while sneaking
+  #   NONE - do nothing
+  sneak-mode: DIM
+  sneak-text-opacity: 90        # 26-255, only for DIM
+  sneak-hide-non-text: true     # hide item/block lines while sneaking (DIM mode)
+
+  hide-when-invisible: true
+  hide-in-spectator: true
+  # Hide the tag while vanished (SuperVanish, PremiumVanish, EssentialsX, CMI...)
+  hide-when-vanished: true
+
+  # Rebuild the tag after a teleport (the entities ride the player, so this
+  # avoids passengers being left behind or teleports failing).
+  respawn-on-teleport: true
+  respawn-delay: 2              # ticks after teleport/respawn/world change
+
+  # How often (ticks) to poll sneak/invisibility/gamemode/mount state.
+  state-check-interval: 5
+  # How often (ticks) to re-check which group a player belongs to.
+  group-check-interval: 100
+
+  # Translate &c / &#RRGGBB / &x&R&R... codes from placeholders into MiniMessage
+  # (useful for LuckPerms prefixes).
+  legacy-colors: true
+
+# ─────────────────────────────────────────────────────────────
+#  Groups: the highest priority group whose permission the player has wins.
+#  An empty permission matches everyone.
+#
+#  Lines are listed TOP to BOTTOM.
+#
+#  Line options (all optional except type and text/material/block):
+#    type: text | item | block
+#    text: "<red>Hello {player}"      text lines. {player} is built in,
+#                                      %placeholders% need PlaceholderAPI.
+#    pages: ["page one", "page two"]  text lines: cycle through these instead of text
+#    page-interval: 100               ticks each page stays up
+#    refresh: 20                      ticks between placeholder refreshes (0 = never).
+#                                      A packet is only sent when the text changed.
+#    material: NETHER_STAR            item lines
+#    item-transform: FIXED            item lines (FIXED, GROUND, GUI, HEAD ...)
+#    block: "minecraft:diamond_block" block lines (block data string)
+#    scale: 1.0  or  [x, y, z]
+#    height: 0.27                     space this line takes in the stack
+#    offset: [x, y, z]                extra offset on top of the stack position
+#    billboard: center                center | vertical | horizontal | fixed
+#                                      (use vertical for a perfectly straight stack)
+#    background: "#40000000"          #AARRGGBB, #RRGGBB, default or none
+#    shadow: false
+#    see-through: false
+#    opacity: 255                     text opacity, 26-255
+#    line-width: 200
+#    alignment: center                center | left | right
+#    view-range: 48                   blocks
+#    full-bright: true                ignore world lighting
+#    animation:
+#      period: 20                     ticks per motion step (smoothed by interpolation)
+#      bob: 0.05                      up/down amplitude in blocks
+#      pulse: 0.08                    scale +/- fraction
+#      rotate: true                   spin around Y (items and blocks)
+#      rotate-step: 90                degrees per step (keep under 180)
+#      color: rainbow                 rainbow | gradient | none (text lines)
+#      colors: ["#FF3B3B", "#FFFFFF"] gradient colours, looped
+#      color-interval: 2              ticks between colour frames
+#      color-frames: 24               frames per full cycle (precomputed)
+#      color-spread: 1.0              how many colour cycles fit across the text
+#      decorations: [bold]            applied to colour-cycled text
+# ─────────────────────────────────────────────────────────────
+groups:
+  # Lobby nametag. TAB hides the vanilla nametag (scoreboard-teams.invisible-nametags).
+  default:
+    priority: 0
+    permission: ""
+    lines:
+      - type: text
+        text: "%luckperms_prefix%<!bold><white>{player}"
+        refresh: 100
+        background: none
+        shadow: true
+        billboard: vertical
+      - type: text
+        scale: 1.0
+        background: none
+        shadow: true
+        billboard: vertical
+        refresh: 40
+        page-interval: 100
+        pages:
+          - "<#FF3B3B>❤ %player_health_rounded% <dark_gray>┃ <#FF3B3B>%player_ping%ms"
+
+messages:
+  prefix: "<#FF3B3B><bold>StackTags</bold></#FF3B3B> <dark_gray>»</dark_gray> "
+  no-permission: "<#FF3B3B>✘</#FF3B3B> <gray>You don't have permission to do that."
+  players-only: "<gray>Only players can do that. Add a player name."
+  player-not-found: "<#FF3B3B>✘</#FF3B3B> <gray>No online player called <#FF3B3B><name></#FF3B3B>."
+  reloaded: "<#FF3B3B>✔</#FF3B3B> <gray>Reloaded, rebuilding <#FF3B3B><count></#FF3B3B> tag(s)."
+  refreshed-all: "<#FF3B3B>✔</#FF3B3B> <gray>Rebuilding <#FF3B3B><count></#FF3B3B> tag(s)."
+  refreshed-player: "<#FF3B3B>✔</#FF3B3B> <gray>Rebuilding the tag of <#FF3B3B><player></#FF3B3B>."
+  hidden: "<#FF3B3B>✔</#FF3B3B> <gray>Tag of <#FF3B3B><player></#FF3B3B> is now <#FF3B3B>hidden</#FF3B3B>."
+  shown: "<#FF3B3B>✔</#FF3B3B> <gray>Tag of <#FF3B3B><player></#FF3B3B> is now <#FF3B3B>shown</#FF3B3B>."
+  help:
+    - "<#FF3B3B>/stacktags reload</#FF3B3B> <dark_gray>-</dark_gray> <gray>reload config.yml"
+    - "<#FF3B3B>/stacktags refresh [player]</#FF3B3B> <dark_gray>-</dark_gray> <gray>rebuild tags"
+    - "<#FF3B3B>/stacktags hide [player]</#FF3B3B> <dark_gray>-</dark_gray> <gray>hide a tag"
+    - "<#FF3B3B>/stacktags show [player]</#FF3B3B> <dark_gray>-</dark_gray> <gray>show a tag"

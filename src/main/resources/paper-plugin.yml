@@ -1,0 +1,35 @@
+name: StackTags
+version: '${project.version}'
+main: dev.zzblow.stacktags.StackTagsPlugin
+description: Multi-line stacked nametags built from display entities.
+author: zzblow
+api-version: '1.21.4'
+folia-supported: true
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    packetevents:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  stacktags.command:
+    description: Use /stacktags.
+    default: op
+  stacktags.command.reload:
+    description: Reload the configuration.
+    default: op
+  stacktags.command.refresh:
+    description: Rebuild tags for one or all players.
+    default: op
+  stacktags.command.hide:
+    description: Hide or show your own tag.
+    default: op
+  stacktags.command.hide.others:
+    description: Hide or show another player's tag.
+    default: op
