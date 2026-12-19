@@ -6,6 +6,10 @@ package dev.zzblow.stacktags.util;
  */
 public final class LegacyColors {
 
+    // Legacy colour codes also cancel &l/&o/&n/&m/&k, MiniMessage colour tags don't.
+    // Without this "&4&lADMIN &7name" ends up with a bold name.
+    private static final String END_FORMATS = "<!bold><!italic><!underlined><!strikethrough><!obfuscated>";
+
     private LegacyColors() {
     }
 
@@ -26,13 +30,13 @@ public final class LegacyColors {
 
                 // &#RRGGBB
                 if (code == '#' && i + 7 < len && isHex(in, i + 2, 6)) {
-                    out.append("<#").append(in, i + 2, i + 8).append('>');
+                    out.append(END_FORMATS).append("<#").append(in, i + 2, i + 8).append('>');
                     i += 7;
                     continue;
                 }
                 // &x&R&R&G&G&B&B (Bungee hex)
                 if (code == 'x' && i + 13 < len && isBungeeHex(in, i + 2)) {
-                    out.append("<#");
+                    out.append(END_FORMATS).append("<#");
                     for (int k = 0; k < 6; k++) {
                         out.append(in.charAt(i + 3 + k * 2));
                     }
@@ -42,6 +46,9 @@ public final class LegacyColors {
                 }
                 String tag = tagFor(code);
                 if (tag != null) {
+                    if (isColor(code)) {
+                        out.append(END_FORMATS);
+                    }
                     out.append(tag);
                     i++;
                     continue;
@@ -78,6 +85,10 @@ public final class LegacyColors {
             }
         }
         return true;
+    }
+
+    private static boolean isColor(char code) {
+        return (code >= '0' && code <= '9') || (code >= 'a' && code <= 'f');
     }
 
     private static String tagFor(char code) {
