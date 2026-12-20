@@ -33,3 +33,6 @@ permissions:
   stacktags.command.hide.others:
     description: Hide or show another player's tag.
     default: op
+  stacktags.update:
+    description: Get told on join when a new StackTags version is out.
+    default: op

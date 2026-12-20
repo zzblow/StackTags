@@ -54,6 +54,10 @@ settings:
   # (useful for LuckPerms prefixes).
   legacy-colors: true
 
+  # Check Modrinth for a newer StackTags on startup. Staff with
+  # stacktags.update get a message on join when one is out.
+  update-check: true
+
 # ─────────────────────────────────────────────────────────────
 #  Groups: the highest priority group whose permission the player has wins.
 #  An empty permission matches everyone.
@@ -129,6 +133,7 @@ messages:
   refreshed-player: "<#FF3B3B>✔</#FF3B3B> <gray>Rebuilding the tag of <#FF3B3B><player></#FF3B3B>."
   hidden: "<#FF3B3B>✔</#FF3B3B> <gray>Tag of <#FF3B3B><player></#FF3B3B> is now <#FF3B3B>hidden</#FF3B3B>."
   shown: "<#FF3B3B>✔</#FF3B3B> <gray>Tag of <#FF3B3B><player></#FF3B3B> is now <#FF3B3B>shown</#FF3B3B>."
+  update-available: "<gray>A new version is out: <#FF3B3B><latest></#FF3B3B> (you run <current>). <click:open_url:'<url>'><#FF3B3B><u>Download</u></#FF3B3B></click>"
   help:
     - "<#FF3B3B>/stacktags reload</#FF3B3B> <dark_gray>-</dark_gray> <gray>reload config.yml"
     - "<#FF3B3B>/stacktags refresh [player]</#FF3B3B> <dark_gray>-</dark_gray> <gray>rebuild tags"

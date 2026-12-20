@@ -35,6 +35,7 @@ public final class PluginConfig {
     public final int stateCheckInterval;
     public final int groupCheckInterval;
     public final boolean legacyColors;
+    public final boolean updateCheck;
 
     /** Sorted by priority, highest first. */
     public final List<GroupConfig> groups;
@@ -67,6 +68,7 @@ public final class PluginConfig {
         this.stateCheckInterval = Math.max(1, s.getInt("state-check-interval", 5));
         this.groupCheckInterval = Math.max(1, s.getInt("group-check-interval", 100));
         this.legacyColors = s.getBoolean("legacy-colors", true);
+        this.updateCheck = s.getBoolean("update-check", true);
 
         List<GroupConfig> parsed = new ArrayList<>();
         ConfigurationSection groupsSection = c.getConfigurationSection("groups");

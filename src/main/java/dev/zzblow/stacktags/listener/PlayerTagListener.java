@@ -31,6 +31,7 @@ public final class PlayerTagListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent event) {
         plugin.tags().track(event.getPlayer());
+        plugin.updateChecker().notify(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

@@ -8,10 +8,12 @@ import dev.zzblow.stacktags.tag.TagManager;
 import dev.zzblow.stacktags.tag.VanillaNametagHider;
 import dev.zzblow.stacktags.task.GlobalTagTickTask;
 import dev.zzblow.stacktags.util.Schedulers;
+import dev.zzblow.stacktags.util.UpdateChecker;
 import dev.zzblow.stacktags.visibility.BukkitVisibilityHandler;
 import dev.zzblow.stacktags.visibility.PacketEventsVisibilityHandler;
 import dev.zzblow.stacktags.visibility.VisibilityHandler;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,7 +24,11 @@ import java.util.logging.Level;
 
 public final class StackTagsPlugin extends JavaPlugin {
 
+    /** Plugin id from bstats.org (https://bstats.org/plugin/bukkit/StackTags). 0 turns metrics off. */
+    private static final int BSTATS_ID = 36140;
+
     private volatile PluginConfig settings;
+    private UpdateChecker updateChecker;
     private PlaceholderResolver placeholders;
     private VisibilityHandler visibility;
     private VanillaNametagHider nametagHider;
@@ -51,6 +57,14 @@ public final class StackTagsPlugin extends JavaPlugin {
         // Players already online (plugin reloaded at runtime).
         for (Player player : Bukkit.getOnlinePlayers()) {
             Schedulers.runFor(this, player, () -> tags.track(player));
+        }
+
+        if (BSTATS_ID > 0) {
+            new Metrics(this, BSTATS_ID);
+        }
+        this.updateChecker = new UpdateChecker(this);
+        if (settings.updateCheck) {
+            updateChecker.start();
         }
 
         getLogger().info("Enabled v" + getPluginMeta().getVersion() + " (text pages supported). Visibility: " + visibility.name()
@@ -132,5 +146,9 @@ public final class StackTagsPlugin extends JavaPlugin {
 
     public TagManager tags() {
         return tags;
+    }
+
+    public UpdateChecker updateChecker() {
+        return updateChecker;
     }
 }
