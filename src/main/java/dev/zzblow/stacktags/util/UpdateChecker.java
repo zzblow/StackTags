@@ -19,6 +19,7 @@ import java.util.logging.Level;
 public final class UpdateChecker {
 
     public static final String PERMISSION = "stacktags.update";
+    private static final long NOTIFY_DELAY_TICKS = 60L;
     private static final String API = "https://api.modrinth.com/v2/project/stacktags/version";
     private static final String PAGE = "https://modrinth.com/plugin/stacktags";
     private static final String DEFAULT_MESSAGE =
@@ -65,10 +66,20 @@ public final class UpdateChecker {
         }
     }
 
-    /** Tells staff with the permission on join. */
+    /**
+     * Tells staff with the permission on join. Sent 3 seconds late on purpose: login plugins and
+     * welcome messages often hide or clear chat right when a player joins.
+     */
     public void notify(Player player) {
+        if (latest == null) {
+            return;
+        }
+        Schedulers.runLater(plugin, player, () -> send(player), NOTIFY_DELAY_TICKS);
+    }
+
+    private void send(Player player) {
         String newest = latest;
-        if (newest == null || !player.hasPermission(PERMISSION)) {
+        if (newest == null || !player.isOnline() || !player.hasPermission(PERMISSION)) {
             return;
         }
         String raw = plugin.settings().messages.getOrDefault("update-available", DEFAULT_MESSAGE);
