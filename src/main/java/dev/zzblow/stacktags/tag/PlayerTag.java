@@ -8,6 +8,8 @@ import dev.zzblow.stacktags.visibility.VisibilityHandler;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.MetadataValue;
 import org.bukkit.potion.PotionEffectType;
@@ -30,6 +32,7 @@ public final class PlayerTag {
     private boolean groupResolved;
     private boolean spawned;
     private boolean sneaking;
+    private float lastScale = 1f;
     private boolean hiddenByCommand;
     private int age;
     private int suppressUntil;
@@ -97,6 +100,13 @@ public final class PlayerTag {
         boolean nowSneaking = player.isSneaking();
         if (nowSneaking != sneaking) {
             applySneak(nowSneaking, cfg);
+        }
+        float scale = playerScale(cfg);
+        if (scale != lastScale) {
+            lastScale = scale;
+            for (int i = 0, n = lines.size(); i < n; i++) {
+                lines.get(i).setPlayerScale(scale);
+            }
         }
     }
 
@@ -194,7 +204,18 @@ public final class PlayerTag {
         return false;
     }
 
+    /** The player's scale attribute (/attribute ... minecraft:scale), or 1 when following it is off. */
+    private float playerScale(PluginConfig cfg) {
+        if (!cfg.followPlayerScale) {
+            return 1f;
+        }
+        AttributeInstance attr = player.getAttribute(Attribute.SCALE);
+        return attr == null ? 1f : (float) attr.getValue();
+    }
+
     private void spawn(PluginConfig cfg) {
+        float scale = playerScale(cfg);
+        lastScale = scale;
         Location at = player.getLocation();
         at.setYaw(0f);
         at.setPitch(0f);
@@ -203,6 +224,7 @@ public final class PlayerTag {
         for (LineConfig lc : group.lines) {
             TagLine<?> line = TagLine.create(plugin, lc);
             try {
+                line.setPlayerScale(scale);
                 line.spawn(player, at, visibility, hideFromOwner);
                 lines.add(line);
             } catch (RuntimeException ex) {

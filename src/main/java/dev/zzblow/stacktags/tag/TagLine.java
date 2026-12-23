@@ -28,6 +28,8 @@ public abstract class TagLine<D extends Display> {
 
     private int motionStep;
     private int nextMotionAt;
+    /** The owner's scale attribute; the whole line (size and height in the stack) is multiplied by it. */
+    private float playerScale = 1f;
 
     protected TagLine(StackTagsPlugin plugin, LineConfig cfg) {
         this.plugin = plugin;
@@ -104,6 +106,19 @@ public abstract class TagLine<D extends Display> {
         return vehicle != null && vehicle.getEntityId() == player.getEntityId();
     }
 
+    /** Resizes the line to the owner's scale. Before spawn it only stores the value. */
+    public final void setPlayerScale(float scale) {
+        if (scale == playerScale) {
+            return;
+        }
+        playerScale = scale;
+        if (entity != null) {
+            entity.setInterpolationDelay(0);
+            entity.setInterpolationDuration(5);
+            entity.setTransformation(buildTransformation());
+        }
+    }
+
     public final void tick(int age) {
         if (entity == null) {
             return;
@@ -143,14 +158,15 @@ public abstract class TagLine<D extends Display> {
                 degrees = (a.rotateStep * motionStep) % 360f;
             }
         }
-        float sx = cfg.scaleX * mul;
-        float sy = cfg.scaleY * mul;
-        float sz = cfg.scaleZ * mul;
+        float ps = playerScale;
+        float sx = cfg.scaleX * mul * ps;
+        float sy = cfg.scaleY * mul * ps;
+        float sz = cfg.scaleZ * mul * ps;
         Quaternionf left = new Quaternionf();
         if (degrees != 0f) {
             left.rotateY((float) Math.toRadians(degrees));
         }
-        Vector3f translation = new Vector3f(cfg.offsetX, cfg.layoutY() + cfg.offsetY + dy, cfg.offsetZ);
+        Vector3f translation = new Vector3f(cfg.offsetX * ps, (cfg.layoutY() + cfg.offsetY + dy) * ps, cfg.offsetZ * ps);
         adjustTranslation(translation, left, sx, sz);
         return new Transformation(translation, left, new Vector3f(sx, sy, sz), new Quaternionf());
     }

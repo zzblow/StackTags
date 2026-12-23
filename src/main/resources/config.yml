@@ -40,6 +40,10 @@ settings:
   # Hide the tag while vanished (SuperVanish, PremiumVanish, EssentialsX, CMI...)
   hide-when-vanished: true
 
+  # Grow or shrink the tag with the player's scale attribute
+  # (/attribute <player> minecraft:scale base set 1.5). Checked with the state poll.
+  follow-player-scale: true
+
   # Rebuild the tag after a teleport (the entities ride the player, so this
   # avoids passengers being left behind or teleports failing).
   respawn-on-teleport: true

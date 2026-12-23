@@ -30,6 +30,7 @@ public final class PluginConfig {
     public final boolean hideWhenInvisible;
     public final boolean hideInSpectator;
     public final boolean hideWhenVanished;
+    public final boolean followPlayerScale;
     public final boolean respawnOnTeleport;
     public final int respawnDelay;
     public final int stateCheckInterval;
@@ -63,6 +64,7 @@ public final class PluginConfig {
         this.hideWhenInvisible = s.getBoolean("hide-when-invisible", true);
         this.hideInSpectator = s.getBoolean("hide-in-spectator", true);
         this.hideWhenVanished = s.getBoolean("hide-when-vanished", true);
+        this.followPlayerScale = s.getBoolean("follow-player-scale", true);
         this.respawnOnTeleport = s.getBoolean("respawn-on-teleport", true);
         this.respawnDelay = Math.max(1, s.getInt("respawn-delay", 2));
         this.stateCheckInterval = Math.max(1, s.getInt("state-check-interval", 5));
